@@ -55,7 +55,13 @@ export default function CartPage() {
 }
 
 const styles = {
-  main: { maxWidth: 900, margin: "24px auto", padding: "0 16px" },
+ main: {
+    minHeight: "100vh",
+    width: "100vw",
+    backgroundColor: "#222",
+    padding: "40px 5vw",
+    boxSizing: "border-box",
+  },
   summary: { display: "flex", gap: 24, margin: "12px 0 16px" },
   list: { listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 },
   item: { display: "flex", gap: 12, alignItems: "center", border: "1px solid #eee", padding: 12, borderRadius: 10, background: "#191818ff" },
@@ -67,5 +73,5 @@ const styles = {
   footerRow: { display: "flex", gap: 12, marginTop: 16, justifyContent: "flex-end" },
   linkBtn: { textDecoration: "none", padding: "8px 12px", background: "#eee", borderRadius: 8, color: "#333" },
   primaryBtn: { padding: "8px 12px", background: "#0b5", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer" },
-  mutedBtn: { padding: "8px 12px", background: "#ddd", border: "none", borderRadius: 8, cursor: "pointer" },
+  mutedBtn: { padding: "8px 12px", background: "#0b5", border: "none", borderRadius: 8, cursor: "pointer" },
 };

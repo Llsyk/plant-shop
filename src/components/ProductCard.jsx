@@ -8,15 +8,14 @@ export default function ProductCard({ product }) {
   return (
     <div style={styles.card}>
       <img src={product.thumb} alt={product.name} style={styles.img} />
-      <div style={styles.row}>
-        <strong>{product.name}</strong>
-        <span>${product.price}</span>
+      <div style={styles.info}>
+        <strong style={{ fontSize: "1.1rem" }}>{product.name}</strong>
+        <span style={{ color: "#555" }}>${product.price}</span>
       </div>
       <button
         style={{ ...styles.btn, ...(inCart ? styles.btnDisabled : {}) }}
         onClick={() => dispatch(addItem(product))}
-        disabled={inCart}   // becomes disabled after selecting it
-        title={inCart ? "Already added" : "Add to Cart"}
+        disabled={inCart}
       >
         {inCart ? "Added ✓" : "Add to Cart"}
       </button>
@@ -25,9 +24,42 @@ export default function ProductCard({ product }) {
 }
 
 const styles = {
-  card: { background: "#fff", border: "1px solid #eee", borderRadius: 12, padding: 12, display: "flex", flexDirection: "column", gap: 8 },
-  img: { width: "100%", height: 140, objectFit: "cover", borderRadius: 10 },
-  row: { display: "flex", justifyContent: "space-between", alignItems: "center" },
-  btn: { padding: "8px 12px", borderRadius: 10, border: "none", background: "#0b5", color: "#fff", cursor: "pointer" },
-  btnDisabled: { background: "#9cccaa", cursor: "not-allowed" },
+  card: {
+    background: "#fff",
+    borderRadius: 16,
+    padding: 16,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
+    transition: "transform 0.2s ease",
+  },
+  img: {
+    width: "100%",
+    height: 220,
+    objectFit: "cover",
+    borderRadius: 12,
+  },
+  info: {
+    marginTop: 12,
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  btn: {
+    marginTop: 10,
+    padding: "10px 16px",
+    borderRadius: 12,
+    border: "none",
+    background: "#0b5",
+    color: "#fff",
+    fontWeight: "bold",
+    cursor: "pointer",
+    transition: "background 0.2s",
+  },
+  btnDisabled: {
+    background: "#ccc",
+    color: "#666",
+    cursor: "not-allowed",
+  },
 };
