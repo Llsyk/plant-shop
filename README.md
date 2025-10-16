@@ -1,6 +1,14 @@
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🌿 Plant Shop
+
+A simple React + Redux app for browsing and buying houseplants.
+
+## 🚀 How to Run Locally
+1. Clone this repo:
+   ```bash
+   git clone https://github.com/Llsyk/plant-shop.git
 
 Currently, two official plugins are available:
 
